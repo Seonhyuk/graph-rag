@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import ConfigDict, Field, BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.domain.models import ChunkId, EmbeddingVector, NodeId, NodeType
 
