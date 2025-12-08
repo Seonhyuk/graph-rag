@@ -1,9 +1,8 @@
 from datetime import datetime
 
-from pydantic import ConfigDict, Field
+from pydantic import ConfigDict, Field, BaseModel
 
-from app.domain.models.base import BaseModel
-from app.domain.models.types import ChunkId, EmbeddingVector, NodeId, NodeType
+from app.domain.models import ChunkId, EmbeddingVector, NodeId, NodeType
 
 
 class Chunk(BaseModel):
