@@ -55,9 +55,7 @@ class KnowledgeGraph(BaseModel):
     def remove_node(self, node_id: NodeId) -> "KnowledgeGraph":
         new_nodes = [n for n in self.nodes if n.id != node_id]
         new_relationships = [r for r in self.relationships if r.source_id != node_id and r.target_id != node_id]
-        return self.model_copy(
-            update={"nodes": new_nodes, "relationships": new_relationships, "updated_at": datetime.now()}
-        )
+        return self.model_copy(update={"nodes": new_nodes, "relationships": new_relationships, "updated_at": datetime.now()})
 
     def add_relationship(self, relationship: Relationship) -> "KnowledgeGraph":
         source_exists = any(n.id == relationship.source_id for n in self.nodes)
@@ -67,10 +65,7 @@ class KnowledgeGraph(BaseModel):
             raise ValueError("Source or target node does not exist")
 
         duplicate = any(
-            r.source_id == relationship.source_id
-            and r.target_id == relationship.target_id
-            and r.type == relationship.type
-            for r in self.relationships
+            r.source_id == relationship.source_id and r.target_id == relationship.target_id and r.type == relationship.type for r in self.relationships
         )
 
         if not duplicate:
