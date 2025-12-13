@@ -13,7 +13,8 @@ class Neo4jAdapter(GraphRepository):
 
     async def initialize(self):
         async with self.driver.session(database=app_config.neo4j.database) as session:
-            await session.run(CypherQueries.CREATE_CONSTRAINTS)
+            for constraint_query in CypherQueries.CREATE_CONSTRAINTS:
+                await session.run(constraint_query)
 
             await session.run(
                 CypherQueries.CREATE_VECTOR_INDEX.format(index_name=app_config.vector.vector_index_name),

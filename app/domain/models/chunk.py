@@ -2,7 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.domain.models import ChunkId, EmbeddingVector, NodeId, NodeType
+from app.domain.models.value_objects import ChunkId, EmbeddingVector, NodeId, NodeType
 
 
 class Chunk(BaseModel):

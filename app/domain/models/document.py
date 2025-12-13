@@ -2,7 +2,8 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.domain.models import Chunk, ChunkId, NodeId, NodeType
+from app.domain.models.chunk import Chunk
+from app.domain.models.value_objects import ChunkId, NodeId, NodeType
 
 
 class Document(BaseModel):

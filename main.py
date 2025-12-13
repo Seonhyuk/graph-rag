@@ -1,6 +1,12 @@
-def main():
-    print("Hello from graph-rag-search-tool!")
+import asyncio
+
+from app.infrastructure import container
+
+
+async def main():
+    container.init()
+    await container.startup()
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())

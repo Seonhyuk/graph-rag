@@ -69,19 +69,24 @@ class CypherQueries:
     RETURN n
     """
 
-    CREATE_CONSTRAINTS = """
+    CREATE_CONSTRAINTS = [
+        """
         CREATE CONSTRAINT document_id IF NOT EXISTS
-    FOR (d:Document) REQUIRE d.id IS UNIQUE;
-    
-    CREATE CONSTRAINT content_id IF NOT EXISTS
-    FOR (c:Content) REQUIRE c.id IS UNIQUE;
-    
-    CREATE CONSTRAINT category_id IF NOT EXISTS
-    FOR (cat:Category) REQUIRE cat.id IS UNIQUE;
-    
-    CREATE CONSTRAINT tag_id IF NOT EXISTS
-    FOR (t:Tag) REQUIRE t.id IS UNIQUE;
-    """
+        FOR (d:Document) REQUIRE d.id IS UNIQUE
+        """,
+        """
+        CREATE CONSTRAINT content_id IF NOT EXISTS
+        FOR (c:Content) REQUIRE c.id IS UNIQUE
+        """,
+        """
+        CREATE CONSTRAINT category_id IF NOT EXISTS
+        FOR (cat:Category) REQUIRE cat.id IS UNIQUE
+        """,
+        """
+        CREATE CONSTRAINT tag_id IF NOT EXISTS
+        FOR (t:Tag) REQUIRE t.id IS UNIQUE
+        """
+    ]
 
     DELETE_ALL = """
     MATCH (n)
