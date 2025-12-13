@@ -19,9 +19,14 @@ class VectorConfig(BaseModel):
     vector_index_name: str = Field(default="content_embeddings")
 
 
+class OpenAIConfig(BaseModel):
+    api_key: str
+
+
 class Settings(BaseSettings):
     neo4j: Neo4jConfig
     vector: VectorConfig
+    openai: OpenAIConfig
 
 
 def load_config_from_yaml(env: str = "local") -> dict:
