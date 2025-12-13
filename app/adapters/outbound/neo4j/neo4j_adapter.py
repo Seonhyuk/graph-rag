@@ -16,8 +16,8 @@ class Neo4jAdapter(GraphRepository):
             await session.run(CypherQueries.CREATE_CONSTRAINTS)
 
             await session.run(
-                CypherQueries.CREATE_VECTOR_INDEX.format(),
-                # TODO: add dimension
+                CypherQueries.CREATE_VECTOR_INDEX.format(index_name=app_config.vector.vector_index_name),
+                dimension=app_config.vector.dimension,
             )
 
     async def close(self):

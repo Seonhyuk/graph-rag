@@ -16,6 +16,7 @@ class Neo4jConfig(BaseModel):
 class VectorConfig(BaseModel):
     dimension: int = Field(default=1536, description="Vector embedding dimension")
     similarity_metric: str = Field(default="cosine", description="Similarity metric for vector search")
+    vector_index_name: str = Field(default="content_embeddings")
 
 
 class Settings(BaseSettings):

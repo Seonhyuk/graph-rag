@@ -7,3 +7,4 @@ neo4j:
 vector:
   dimension: 1536
   similarity_metric: cosine
+  vector_index_name: content_embeddings
