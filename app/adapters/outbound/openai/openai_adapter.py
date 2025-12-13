@@ -44,7 +44,7 @@ class OpenAIAdapter(LLMGateway):
         prompt = self.prompts.QUERY_REWRITE.format(query=query, context_section=context_section)
 
         response = await self.client.chat.completions.create(
-            model="gpt-5", messages=[ChatCompletionUserMessageParam(content=prompt, role="user")], temperature=0, max_tokens=200
+            model="gpt-5.1-mini", messages=[ChatCompletionUserMessageParam(content=prompt, role="user")], temperature=0, max_tokens=200
         )
 
         rewritten_query = response.choices[0].message.content.strip()
@@ -53,7 +53,7 @@ class OpenAIAdapter(LLMGateway):
     async def generate_cypher(self, query: str, schema: str) -> str:
         prompt = self.prompts.TEXT_TO_CYPHER.format(schema=schema, query=query)
         response = await self.client.chat.completions.create(
-            model="gpt-5",
+            model="gpt-5.1-mini",
             messages=[ChatCompletionUserMessageParam(content=prompt, role="user")],
             temperature=0,
             max_tokens=500,
@@ -79,10 +79,11 @@ class OpenAIAdapter(LLMGateway):
         user_prompt = self.prompts.RAG_USER_PROMPT.format(context=context_text, query=query)
 
         response = await self.client.chat.completions.create(
-            model="gpt-5",
+            model="gpt-5.1",
             messages=[ChatCompletionSystemMessageParam(role="system", content=system_prompt), ChatCompletionUserMessageParam(role="user", content=user_prompt)],
             temperature=0,
             max_tokens=1000,
+            reasoning_effort="minimal"
         )
 
         return response.choices[0].message.content.strip()
