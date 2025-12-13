@@ -83,7 +83,7 @@ class OpenAIAdapter(LLMGateway):
             messages=[ChatCompletionSystemMessageParam(role="system", content=system_prompt), ChatCompletionUserMessageParam(role="user", content=user_prompt)],
             temperature=0,
             max_tokens=1000,
-            reasoning_effort="minimal"
+            reasoning_effort="minimal",
         )
 
         return response.choices[0].message.content.strip()
