@@ -10,4 +10,4 @@ vector:
   vector_index_name: content_embeddings
 
 openai:
-  api_key: {OPENAI_API_KEY}
+  api_key: ${OPENAI_API_KEY}
