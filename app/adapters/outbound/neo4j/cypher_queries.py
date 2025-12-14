@@ -85,7 +85,7 @@ class CypherQueries:
         """
         CREATE CONSTRAINT tag_id IF NOT EXISTS
         FOR (t:Tag) REQUIRE t.id IS UNIQUE
-        """
+        """,
     ]
 
     DELETE_ALL = """
