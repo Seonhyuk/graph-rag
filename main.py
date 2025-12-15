@@ -12,7 +12,7 @@ from app.adapters.inbound.rest.exception_handlers import (
 )
 from app.adapters.inbound.rest.lifespan import lifespan
 from app.adapters.inbound.rest.middleware import LoggingMiddleware
-from app.adapters.inbound.rest.routers import document, health
+from app.adapters.inbound.rest.routers import document, health, search
 from app.infrastructure import container
 
 
@@ -45,6 +45,7 @@ def create_app() -> FastAPI:
 
     app.include_router(health.router, tags=["health"])
     app.include_router(document.router, prefix="/api/documents", tags=["document"])
+    app.include_router(search.router, prefix="/api/search", tags=["search"])
 
     return app
 

@@ -1,3 +1,3 @@
-from . import document, health
+from . import document, health, search
 
-__all__ = ["health", "document"]
+__all__ = ["health", "document", "search"]
